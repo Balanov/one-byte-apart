@@ -1,0 +1,43 @@
+name: Reproduce
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm test
+      - run: npm run verify
+      - run: node oba.mjs scan --baseline results/opencode.json
+      - run: node standalone/oba.mjs --adapter examples/identity.mjs --check
+  live-fixture:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache: false
+      - run: node scripts/upstream.mjs --online
+      - run: node scripts/reproduce-shim.mjs --write
+      - run: git diff --exit-code -- results/shim.json
