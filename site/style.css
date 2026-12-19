@@ -1084,6 +1084,39 @@ dialog::backdrop {
     font-size: 13px;
   }
 }
+.byline, .share { display: flex; align-items: center; gap: 8px; }
+.byline { flex-wrap: wrap; gap: 5px 14px; }
+.byline a { font-size: 14px; color: var(--muted); }
+.byline a:hover { text-decoration: underline; color: var(--blue); }
+.actions { flex-wrap: wrap; gap: 4px 8px; }
+.share { color: var(--blue); white-space: nowrap; }
+.reading .share { margin-left: auto; padding: 6px 9px; }
+.method .report-run { font-size: 14px; margin: 18px 0 0; max-width: 415px; }
+#share-status:not(:empty) { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); width:max-content; max-width:90vw; background:var(--ink); color:white; padding:12px 18px; border-radius:10px; font-size:15px; z-index:3; }
+#detail input { width:100%; background:var(--soft); color:var(--ink); font:14px var(--mono); padding:12px; border:1px solid var(--line); border-radius:8px; }
+@media (max-width:1120px) {
+  .actions { gap: 4px; }
+  .actions .textbtn { font-size:14px; padding:10px 7px; }
+  .reading { flex-wrap:wrap; gap:8px 16px; }
+  .byline { gap:3px 9px; }
+  .byline .eyebrow { font-size:11px; }
+  .byline a { font-size:13px; }
+}
+@media (max-width:940px) and (min-width:801px) {
+  .actions .share svg, .actions #inspect svg { display:none; }
+  .actions .textbtn { padding-inline:5px; }
+  .mast nav { gap:15px; }
+}
+@media (max-width:800px) {
+  .reading .share { margin:0; justify-self:start; padding-left:0; }
+}
+@media (max-width:490px) {
+  .actions { display:grid; grid-template-columns:1fr 1fr; column-gap:6px; margin-top:16px; margin-bottom:3px; }
+  .actions .primary { grid-column:1/-1; justify-content:center; }
+  .actions .textbtn { justify-content:center; min-height:42px; }
+  .byline .eyebrow { font-size:10px; }
+  .byline a { font-size:12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;

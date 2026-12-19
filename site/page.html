@@ -3,11 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Add one byte to two different test failures. Watch OpenCode’s recent-history renderer turn them into the same text, then reproduce the experiment locally.">
+<meta name="description" content="Test tool output truncation in AI coding agents. See two OpenCode history fragments become identical, then reproduce the test locally with Anton Balanov’s CLI.">
 <meta name="theme-color" content="#fafbfc">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
-<title>One Byte Apart — A crash test for coding agents</title>
+<title>Tool output truncation in AI coding agents | One Byte Apart</title>
+<link rel="canonical" href="https://balanov.github.io/one-byte-apart/">
+<meta name="author" content="Anton Balanov">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="One Byte Apart">
+<meta property="og:url" content="https://balanov.github.io/one-byte-apart/">
+<meta property="og:title" content="Same score, 16 new blind spots | One Byte Apart">
+<meta property="og:description" content="Two policies keep 32 of 51 test signals, but not the same ones. Move the error to see which survives. An interactive test by Anton Balanov.">
+<meta property="og:image" content="https://opengraph.githubassets.com/b52cc7e8b38757d284704c72092a3bb52fd75d14/Balanov/one-byte-apart">
+<meta property="og:image:alt" content="One Byte Apart, a coding agent regression test by Anton Balanov on GitHub">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Two failures, one extra byte. What survives context compaction?">
+<meta name="twitter:description" content="Run Anton Balanov’s interactive OpenCode fragment test and compare two truncation policies. No API key needed.">
+<meta name="twitter:image" content="https://opengraph.githubassets.com/b52cc7e8b38757d284704c72092a3bb52fd75d14/Balanov/one-byte-apart">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "One Byte Apart",
+  "url": "https://balanov.github.io/one-byte-apart/",
+  "author": { "@type": "Person", "name": "Anton Balanov", "url": "https://github.com/Balanov/", "sameAs": "https://balanov.pro/" },
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform",
+  "softwareVersion": "0.1.0",
+  "description": "A paired regression test for tool output truncation and context loss in coding agents. Compare retained fragments and independently reproduce a request-level test in shim.",
+  "license": "https://github.com/Balanov/one-byte-apart/blob/main/LICENSE",
+  "downloadUrl": "https://github.com/Balanov/one-byte-apart/blob/main/standalone/oba.mjs",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232749d7'/%3E%3Cpath fill='white' d='M5 7h16v5H5zm6 13h16v5H11zm11-7h5v5h-5z'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 </head>
@@ -20,17 +49,17 @@
 </defs></svg>
 <header class="wrap mast">
   <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>One Byte Apart</a>
-  <nav aria-label="Sections"><a href="#map">Blind spots</a><a href="#evidence">Evidence</a><a href="#method">Run locally</a><a href="https://github.com/Balanov/one-byte-apart" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <nav aria-label="Sections"><a href="#map">Blind spots</a><a href="#evidence">Evidence</a><a href="#method">Run locally</a><a href="https://github.com/Balanov/one-byte-apart" target="_blank" rel="noopener" referrerpolicy="origin">GitHub ↗</a></nav>
   <button id="export" class="outline"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Export JSON</button>
 </header>
 <main>
 <noscript>This experiment runs entirely on your device. Enable JavaScript to run it, or use the included command-line version.</noscript>
 <section class="wrap hero" aria-labelledby="title">
   <div class="pitch">
-    <div class="eyebrow"><i></i> Coding agent crash test</div>
+    <div class="byline"><div class="eyebrow"><i></i> Coding agent crash test</div><a href="https://github.com/Balanov/" target="_blank" rel="noopener">by Anton Balanov</a></div>
     <h1 id="title">Two errors.<br><span>One byte</span> apart.</h1>
-    <p>These two test failures differ by a single digit. Add a byte to the start of both logs and watch what survives in OpenCode’s recent history.</p>
-    <div class="actions"><button id="flip" class="primary"><span id="glyph" aria-hidden="true">+</span><span id="cta">Add one byte</span></button><button class="textbtn" id="inspect">Inspect logs <svg class="icon" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button></div>
+    <p>What gets lost when a coding agent shortens tool output? Add one byte to both logs and watch the last digit disappear from OpenCode’s recent history.</p>
+    <div class="actions"><button id="flip" class="primary"><span id="glyph" aria-hidden="true">+</span><span id="cta">Add one byte</span></button><button class="textbtn" id="inspect">Inspect logs <svg class="icon" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button><button class="textbtn share" id="share-result"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-5 1-3 3a4 4 0 0 0 6 6l3-3m0-4 3-3a4 4 0 0 0-6-6L9 7"/></svg>Copy link</button></div>
     <div id="formula" class="mono">1,232 padding + 18 diagnostic = 1,250 bytes</div>
   </div>
   <div class="machine" id="reader">
@@ -54,9 +83,9 @@
     <div class="maprow"><div>OpenCode <small>First 1,250</small></div><div id="original" class="track" aria-hidden="true"></div><strong id="score1"></strong></div>
     <div class="maprow"><div>Split control <small>First + last 625</small></div><div id="control" class="track" aria-hidden="true"></div><strong id="score2"></strong></div>
     <div class="maprow sliderrow"><label for="location">Error position</label><div class="slider"><input id="location" type="range" min="0" max="50" step="1" value="25"><div><span>Start</span><span>Middle</span><span>End</span></div></div><button id="reset" class="textbtn">Reset</button></div>
-    <div class="reading" role="status"><span id="offset" class="mono"></span><span id="outcome"></span></div>
+    <div class="reading" role="status"><span id="offset" class="mono"></span><span id="outcome"></span><button class="textbtn share" id="share-map"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4m-5 1-3 3a4 4 0 0 0 6 6l3-3m0-4 3-3a4 4 0 0 0-6-6L9 7"/></svg>Copy position link</button></div>
   </div>
-  <p class="fine">The split control is an illustrative alternative, not an OpenCode setting. It preserves the end of a log at the expense of the middle. Neither score estimates how often real agents fail.</p>
+  <p class="fine">Both policies preserve 32 of 51 signals. Switching to a split fixes 16 positions and breaks 16 others. The split is a comparison, not an OpenCode setting. These are synthetic tests, not a real-world failure rate.</p>
 </div></section>
 <section class="wrap evidence" id="evidence">
   <div class="intro"><div><div class="eyebrow">Recorded experiment</div><h2>From tool output<br>to the next request.</h2></div><p>A separate test runs two builds of <a href="https://github.com/Balanov/shim/pull/1" target="_blank" rel="noopener">shim</a> against a local provider. Same command, same exit code, different digits. This time we compare the entire JSON request body.</p></div>
@@ -68,6 +97,7 @@
 <section class="band" id="method"><div class="wrap method">
   <div><div class="eyebrow">Reproduce</div><h2>Run it locally.</h2><p>Download the CLI and run this command from its folder with Node.js 22.18+. No package install required. <a href="https://github.com/Balanov/one-byte-apart" target="_blank" rel="noopener">Source on GitHub</a>.</p>
     <div class="command"><code id="cmd">node oba.mjs scan --json</code><button id="copycmd" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button></div><div id="copyinfo" role="status"></div><button id="download-cli" class="save"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download standalone CLI</button>
+    <p class="report-run">Tried it outside this demo? <a href="https://github.com/Balanov/one-byte-apart/issues/new?title=Reproduction%20report%3A%20&amp;body=Please%20describe%20a%20real%20local%20run.%20Do%20not%20post%20private%20logs%2C%20paths%20or%20tokens.%0A%0A-%20OS%20and%20Node.js%20version%3A%0A-%20CLI%20version%20or%20commit%3A%0A-%20Command%20or%20adapter%3A%0A-%20First%20collision%20and%20positions%20retained%3A%0A-%20Unexpected%20result%20or%20public%20CI%20link%20%28optional%29%3A%0A-%20Where%20you%20found%20this%20%28optional%29%3A" target="_blank" rel="noopener">Report your run on GitHub ↗</a><br>Optional, public and reviewed by you. No logs are sent.</p>
   </div>
   <div class="faqs"><details><summary>What exactly is measured?</summary><p>The offline scan uses the pinned <a href="https://github.com/anomalyco/opencode/blob/70c69f06f9d7ae3103d923898d926d88f3c97f4d/packages/core/src/session/recent-text.ts" target="_blank" rel="noopener">messageToText renderer</a> on completed tool results. It tests every padding length from 0 to 1,300. It finds the first identical pair at 1,233 dots plus an 18-byte diagnostic. The limit counts Unicode code points, not bytes in general.</p></details>
     <details><summary>What does a collision prove?</summary><p>Two different inputs produced exactly the same text at the measured stage. A summary, saved file or later tool call could still recover the distinction. The test makes no claim about what a model understood or how it would answer.</p></details>
@@ -76,6 +106,7 @@
     <details><summary>How do I rerun the shim test?</summary><p>From the full source package, with Go, Git and network access, run <code>npm run reproduce:shim</code> to build the two pinned revisions. To test an existing trusted binary, use <code>node oba.mjs shim PATH_TO_SHIM --check</code>.</p></details>
   </div>
 </div></section>
+<div id="share-status" role="status" aria-live="polite"></div>
 </main>
 <footer class="wrap"><a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><span>One Byte Apart · v0.1.0</span><button class="textbtn" id="licenses">Licenses</button></footer>
 <dialog id="modal" aria-labelledby="dialogtitle"><div class="dhead"><h2 id="dialogtitle">Inspect logs</h2><button id="close" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="detail"></div></dialog>

@@ -1,4 +1,6 @@
-# One Byte Apart
+# One Byte Apart · Tool output truncation in AI coding agents
+
+**By [Anton Balanov](https://github.com/Balanov).** [See the one-byte boundary](https://balanov.github.io/one-byte-apart/?byte=1&p=25) · [Compare the two blind spots](https://balanov.github.io/one-byte-apart/?byte=0&p=50#map)
 
 **Two different test failures. One identical request body.**
 
@@ -15,6 +17,8 @@ Use Node.js 22.18+ at the project root, or download just **[standalone/oba.mjs](
 ![The same score hides different failures: OpenCode retains the prefix, while an illustrative split keeps the beginning and the end.](site/blind-spots.svg)
 
 In this 51-position diagnostic sweep both renderers preserve **32/51** signals. Switching from the upper row to the lower one fixes 16 positions and breaks 16 others. A CI check based on the total would miss every regression.
+
+**Reproduced it locally?** [Report your run](https://github.com/Balanov/one-byte-apart/issues/new?title=Reproduction%20report%3A%20&body=Please%20describe%20a%20real%20local%20run.%20Do%20not%20post%20private%20logs%2C%20paths%20or%20tokens.%0A%0A-%20OS%20and%20Node.js%20version%3A%0A-%20CLI%20version%20or%20commit%3A%0A-%20Command%20or%20adapter%3A%0A-%20First%20collision%20and%20positions%20retained%3A%0A-%20Unexpected%20result%20or%20public%20CI%20link%20%28optional%29%3A%0A-%20Where%20you%20found%20this%20%28optional%29%3A) with the OS, Node version, command and observed outcome. Submissions are public and voluntary. Do not attach private logs, paths or credentials. If this caught a regression in your project, a public test or CI link is especially useful.
 
 ## Two experiments, different claims
 

@@ -2,6 +2,39 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { shimStatus, makeReport } from '../lib/report.mjs'
 import { readout, atPosition } from '../lib/display.mjs'
+import * as view from '../lib/display.mjs'
+import { readFile } from 'node:fs/promises'
+
+test('permalinks replay both byte states at every measured position, including zero', () => {
+  for (const extra of [false, true]) {
+    for (let index = 0; index <= 50; index++) {
+      const link = new URL(view.resultURL(extra, index, 'map'))
+      assert.equal(link.origin + link.pathname, 'https://balanov.github.io/one-byte-apart/')
+      assert.equal(link.hash, '#map')
+      assert.deepEqual(view.experimentState(link.search), { extra, index })
+    }
+  }
+})
+test('shared state ignores untrusted parameters and never includes a local path or log', () => {
+  for (const raw of ['?p=-1', '?p=51', '?p=1.5', '?p=1e1', '?p=0x1', '?p=foo', '?p=', '?byte=2']) {
+    assert.deepEqual(view.experimentState(raw), { extra: false, index: 25 })
+  }
+  const value = view.experimentState('?byte=1&p=0&log=PRIVATE&ref=secret')
+  assert.equal(view.resultURL(value.extra, value.index, 'top'), 'https://balanov.github.io/one-byte-apart/?byte=1&p=0')
+})
+test('the static page connects the author, source and one canonical URL without a tracker', async () => {
+  const html = await readFile(new URL('../index.html',import.meta.url),'utf8')
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(json, 'No SoftwareApplication metadata')
+  const info = JSON.parse(json[1])
+  assert.equal(info.author.name, 'Anton Balanov')
+  assert.equal(info.author.url, 'https://github.com/Balanov/')
+  assert.equal(info.url, 'https://balanov.github.io/one-byte-apart/')
+  assert.ok(html.includes('<link rel="canonical" href="' + info.url + '">'))
+  assert.ok(html.includes('property="og:image" content="https://opengraph.githubassets.com/'))
+  assert.ok(html.includes('https://github.com/Balanov/one-byte-apart/issues/new?'))
+  assert.ok(html.includes('id="share-result"') && html.includes('id="share-map"'))
+})
 
 test('live readout shows a disappearing digit but preserves both raw inputs', () => {
   const good = readout(false),

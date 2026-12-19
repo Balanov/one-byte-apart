@@ -39,7 +39,8 @@ function display(value) {
     value.sign === '=' ? 'Both digits are missing. Fragments identical.' : 'Zero and seven remain distinct.',
   )
 }
-let extra = false,
+const initialView = experimentState(window.location.search)
+let extra = initialView.extra,
   current
 function render() {
   current = readout(extra)
@@ -107,7 +108,7 @@ tracks.forEach((track, k) => {
 })
 position.addEventListener('input', () => setPosition(Number(position.value)))
 byId('reset').onclick = () => setPosition(25)
-setPosition(25)
+setPosition(initialView.index)
 
 for (const [stage, title] of [
   ['next', 'Next request body'],
@@ -151,6 +152,29 @@ function openDialog(title, nodes) {
   modal.scrollTop = 0
 }
 byId('close').onclick = () => modal.close()
+
+let hideShareNotice
+async function copyExperiment(section) {
+  const url = resultURL(extra, Number(position.value), section)
+  const status = byId('share-status')
+  clearTimeout(hideShareNotice)
+  status.textContent = ''
+  try {
+    await navigator.clipboard.writeText(url)
+    status.textContent = 'Copied a link to this experiment. No logs included.'
+    hideShareNotice = setTimeout(() => { status.textContent = '' }, 3000)
+  } catch {
+    const field = make('input', null)
+    field.setAttribute('aria-label', 'Shareable experiment URL')
+    field.readOnly = true
+    field.value = url
+    openDialog('Copy experiment link', [make('p', 'Use your copy shortcut. This URL contains only the byte setting and position.'), field])
+    field.focus()
+    field.select()
+  }
+}
+byId('share-result').onclick = () => copyExperiment('top')
+byId('share-map').onclick = () => copyExperiment('map')
 byId('inspect').onclick = () => {
   const nodes = [
     make(
