@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Add one byte to two different test failures. Watch OpenCode’s recent-history renderer turn them into the same text, then reproduce the experiment locally.">
+<meta name="theme-color" content="#fafbfc">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>One Byte Apart — A crash test for coding agents</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232749d7'/%3E%3Cpath fill='white' d='M5 7h16v5H5zm6 13h16v5H11zm11-7h5v5h-5z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="currentColor"/><path fill="white" d="M5 7h16v5H5zm6 13h16v5H11zm11-7h5v5h-5z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 5v-1h-11v11h1"/></symbol>
+</defs></svg>
+<header class="wrap mast">
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>One Byte Apart</a>
+  <nav aria-label="Sections"><a href="#map">Blind spots</a><a href="#evidence">Evidence</a><a href="#method">Run locally</a><a href="https://github.com/Balanov/one-byte-apart" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <button id="export" class="outline"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Export JSON</button>
+</header>
+<main>
+<noscript>This experiment runs entirely on your device. Enable JavaScript to run it, or use the included command-line version.</noscript>
+<section class="wrap hero" aria-labelledby="title">
+  <div class="pitch">
+    <div class="eyebrow"><i></i> Coding agent crash test</div>
+    <h1 id="title">Two errors.<br><span>One byte</span> apart.</h1>
+    <p>These two test failures differ by a single digit. Add a byte to the start of both logs and watch what survives in OpenCode’s recent history.</p>
+    <div class="actions"><button id="flip" class="primary"><span id="glyph" aria-hidden="true">+</span><span id="cta">Add one byte</span></button><button class="textbtn" id="inspect">Inspect logs <svg class="icon" aria-hidden="true"><path d="m8 5 7 7-7 7"/></svg></button></div>
+    <div id="formula" class="mono">1,232 padding + 18 diagnostic = 1,250 bytes</div>
+  </div>
+  <div class="machine" id="reader">
+    <div class="glass">
+      <div class="glasshead mono"><span>Retained digits</span><span id="label">Distinct</span></div>
+      <svg id="digits" viewBox="0 0 505 159" role="img" aria-label="Zero and seven remain distinct"></svg>
+      <div class="glassfoot mono"><span>Log A</span><span id="size">1,250 B each</span><span>Log B</span></div>
+    </div>
+    <div class="tape" aria-live="polite" aria-atomic="true">
+      <div class="logline"><b>A</b><code id="a"></code></div><div class="logline"><b>B</b><code id="b"></code></div>
+      <p id="explain">The last digit fits exactly. The two fragments differ.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap under"><span><svg class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>Testing one history fragment, not the full model request.</span><a href="https://github.com/anomalyco/opencode/blob/70c69f06f9d7ae3103d923898d926d88f3c97f4d/packages/core/src/session/recent-text.ts#L72-L85" target="_blank" rel="noopener">OpenCode <code>70c69f0</code><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<section class="band" id="map"><div class="wrap">
+  <div class="intro"><div><div class="eyebrow">Position sweep</div><h2>Same score.<br>Different blind spots.</h2></div>
+    <p>Move the 18-byte error through a 2,000-byte log. Both policies keep 1,250 characters of the original text. Which part they keep matters.</p></div>
+  <div class="chart">
+    <div class="chartkey"><span><i class="solid"></i>Retained</span><span><i class="hatch"></i>Identical</span><span class="mono">51 placements</span></div>
+    <div class="maprow"><div>OpenCode <small>First 1,250</small></div><div id="original" class="track" aria-hidden="true"></div><strong id="score1"></strong></div>
+    <div class="maprow"><div>Split control <small>First + last 625</small></div><div id="control" class="track" aria-hidden="true"></div><strong id="score2"></strong></div>
+    <div class="maprow sliderrow"><label for="location">Error position</label><div class="slider"><input id="location" type="range" min="0" max="50" step="1" value="25"><div><span>Start</span><span>Middle</span><span>End</span></div></div><button id="reset" class="textbtn">Reset</button></div>
+    <div class="reading" role="status"><span id="offset" class="mono"></span><span id="outcome"></span></div>
+  </div>
+  <p class="fine">The split control is an illustrative alternative, not an OpenCode setting. It preserves the end of a log at the expense of the middle. Neither score estimates how often real agents fail.</p>
+</div></section>
+<section class="wrap evidence" id="evidence">
+  <div class="intro"><div><div class="eyebrow">Recorded experiment</div><h2>From tool output<br>to the next request.</h2></div><p>A separate test runs two builds of <a href="https://github.com/Balanov/shim/pull/1" target="_blank" rel="noopener">shim</a> against a local provider. Same command, same exit code, different digits. This time we compare the entire JSON request body.</p></div>
+  <div class="comparison"><table><thead><tr><th scope="col">Observation</th><th scope="col">Before fix <code>22b485f</code></th><th scope="col">After fix <code>2df6eb5</code></th></tr></thead><tbody id="tbody"></tbody></table>
+    <details id="proof"><summary>Inspect captured tool messages</summary><div id="captures"></div></details>
+  </div>
+  <p class="fine">These are recorded results from real binaries, not a live model session. The on-disk comparison covers the whole JSONL transcript before resume. No API keys, model calls or private logs are needed.</p>
+</section>
+<section class="band" id="method"><div class="wrap method">
+  <div><div class="eyebrow">Reproduce</div><h2>Run it locally.</h2><p>Download the CLI and run this command from its folder with Node.js 22.18+. No package install required. <a href="https://github.com/Balanov/one-byte-apart" target="_blank" rel="noopener">Source on GitHub</a>.</p>
+    <div class="command"><code id="cmd">node oba.mjs scan --json</code><button id="copycmd" aria-label="Copy command"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button></div><div id="copyinfo" role="status"></div><button id="download-cli" class="save"><svg class="icon" aria-hidden="true"><use href="#down"/></svg>Download standalone CLI</button>
+  </div>
+  <div class="faqs"><details><summary>What exactly is measured?</summary><p>The offline scan uses the pinned <a href="https://github.com/anomalyco/opencode/blob/70c69f06f9d7ae3103d923898d926d88f3c97f4d/packages/core/src/session/recent-text.ts" target="_blank" rel="noopener">messageToText renderer</a> on completed tool results. It tests every padding length from 0 to 1,300. It finds the first identical pair at 1,233 dots plus an 18-byte diagnostic. The limit counts Unicode code points, not bytes in general.</p></details>
+    <details><summary>What does a collision prove?</summary><p>Two different inputs produced exactly the same text at the measured stage. A summary, saved file or later tool call could still recover the distinction. The test makes no claim about what a model understood or how it would answer.</p></details>
+    <details><summary>Can I test my own renderer?</summary><p>Yes. Export a synchronous text-to-text function as the default export of a trusted local module. Run <code>node oba.mjs scan --adapter examples/identity.mjs --check</code>. Exit 1 flags lost or altered evidence; exit 2 means the probe failed.</p></details>
+    <details><summary>How do I catch a regression in CI?</summary><p>Use a previous scan’s JSON as the reference: <code>node oba.mjs scan --adapter renderer.mjs --baseline previous.json</code>. Losing any previously retained diagnostic fails the check, even if the total score stays the same.</p></details>
+    <details><summary>How do I rerun the shim test?</summary><p>From the full source package, with Go, Git and network access, run <code>npm run reproduce:shim</code> to build the two pinned revisions. To test an existing trusted binary, use <code>node oba.mjs shim PATH_TO_SHIM --check</code>.</p></details>
+  </div>
+</div></section>
+</main>
+<footer class="wrap"><a href="https://github.com/Balanov/" target="_blank" rel="noopener">Anton Balanov <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><span>One Byte Apart · v0.1.0</span><button class="textbtn" id="licenses">Licenses</button></footer>
+<dialog id="modal" aria-labelledby="dialogtitle"><div class="dhead"><h2 id="dialogtitle">Inspect logs</h2><button id="close" aria-label="Close dialog"><svg class="icon" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><div id="detail"></div></dialog>
+<script>/*SCRIPT*/</script>
+</body></html>

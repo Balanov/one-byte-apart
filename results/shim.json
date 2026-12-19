@@ -1,0 +1,78 @@
+{
+  "before": {
+    "revision": "22b485fe5ac516f8d1ae44de2edeb77e907cfe9e",
+    "stdout": {
+      "a": "expected 42, got 0",
+      "b": "expected 42, got 7",
+      "equal": false
+    },
+    "initial": {
+      "bodyEqual": true
+    },
+    "next": {
+      "a": "Error: command failed: exit status 1",
+      "b": "Error: command failed: exit status 1",
+      "equal": true,
+      "bodyEqual": true,
+      "byteDifferences": 0
+    },
+    "saved": {
+      "a": "Error: command failed: exit status 1",
+      "b": "Error: command failed: exit status 1",
+      "equal": true,
+      "fileEqual": true,
+      "byteDifferences": 0
+    },
+    "resume": {
+      "a": "Error: command failed: exit status 1",
+      "b": "Error: command failed: exit status 1",
+      "equal": true,
+      "bodyEqual": true,
+      "byteDifferences": 0
+    },
+    "systemPresent": {
+      "initial": true,
+      "next": true,
+      "saved": false,
+      "resume": false
+    }
+  },
+  "after": {
+    "revision": "2df6eb550fd80773e8ec1b3ecff1d80f30a84372",
+    "stdout": {
+      "a": "expected 42, got 0",
+      "b": "expected 42, got 7",
+      "equal": false
+    },
+    "initial": {
+      "bodyEqual": true
+    },
+    "next": {
+      "a": "expected 42, got 0\nError: command failed: exit status 1",
+      "b": "expected 42, got 7\nError: command failed: exit status 1",
+      "equal": false,
+      "bodyEqual": false,
+      "byteDifferences": 1
+    },
+    "saved": {
+      "a": "expected 42, got 0\nError: command failed: exit status 1",
+      "b": "expected 42, got 7\nError: command failed: exit status 1",
+      "equal": false,
+      "fileEqual": false,
+      "byteDifferences": 1
+    },
+    "resume": {
+      "a": "expected 42, got 0\nError: command failed: exit status 1",
+      "b": "expected 42, got 7\nError: command failed: exit status 1",
+      "equal": false,
+      "bodyEqual": false,
+      "byteDifferences": 1
+    },
+    "systemPresent": {
+      "initial": true,
+      "next": true,
+      "saved": false,
+      "resume": false
+    }
+  }
+}

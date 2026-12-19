@@ -1,0 +1,716 @@
+{
+  "schema": "one-byte-apart/1",
+  "subject": {
+    "id": "opencode-recent",
+    "surface": "OpenCode · recent-history fragment, completed tool",
+    "revision": "70c69f06f9d7ae3103d923898d926d88f3c97f4d",
+    "matchingRevision": "a448ad5c1c124f63b3395a2099a9f19269282247",
+    "file": "packages/core/src/session/recent-text.ts",
+    "sha256": "2a5f07f75572641bef8d67feb5a263f0ad44e3c7f919f69f8852413a1b67dea6"
+  },
+  "scope": "String equality only. Not a full model request, inference test or recovery check.",
+  "protocol": {
+    "signals": [
+      "expected 42, got 0",
+      "expected 42, got 7"
+    ],
+    "padding": ".",
+    "counts": "Unicode code points; ASCII in boundary and position scans",
+    "positions": "51 placements in 2000 ASCII bytes; start at round(i * 1982 / 50), i=0..50",
+    "collision": "equal strings for different inputs",
+    "retained": "each complete signal appears only in its own output",
+    "altered": "different outputs without two exclusive intact signals"
+  },
+  "boundary": {
+    "probes": 1301,
+    "counts": {
+      "retained": 1233,
+      "collision": 68,
+      "altered": 0
+    },
+    "firstCollision": 1233,
+    "spans": [
+      {
+        "from": 0,
+        "to": 1232,
+        "status": "retained"
+      },
+      {
+        "from": 1233,
+        "to": 1300,
+        "status": "collision"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "short",
+      "codePoints": 18,
+      "inputBytes": 18,
+      "status": "retained",
+      "outputBytes": [
+        66,
+        66
+      ],
+      "ends": [
+        "ll]: check({})\n[Tool result]: expected 42, got 0",
+        "ll]: check({})\n[Tool result]: expected 42, got 7"
+      ]
+    },
+    {
+      "id": "edge",
+      "codePoints": 1250,
+      "inputBytes": 1250,
+      "status": "retained",
+      "outputBytes": [
+        1298,
+        1298
+      ],
+      "ends": [
+        "..............................expected 42, got 0",
+        "..............................expected 42, got 7"
+      ]
+    },
+    {
+      "id": "one-more",
+      "codePoints": 1251,
+      "inputBytes": 1251,
+      "status": "collision",
+      "outputBytes": [
+        1310,
+        1310
+      ],
+      "ends": [
+        "...................expected 42, got \n[truncated]",
+        "...................expected 42, got \n[truncated]"
+      ]
+    },
+    {
+      "id": "emoji",
+      "codePoints": 1250,
+      "inputBytes": 4946,
+      "status": "retained",
+      "outputBytes": [
+        4994,
+        4994
+      ],
+      "ends": [
+        "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂expected 42, got 0",
+        "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂expected 42, got 7"
+      ]
+    },
+    {
+      "id": "pointer",
+      "codePoints": 1318,
+      "inputBytes": 1318,
+      "status": "collision",
+      "outputBytes": [
+        1310,
+        1310
+      ],
+      "ends": [
+        "....................................\n[truncated]",
+        "....................................\n[truncated]"
+      ]
+    },
+    {
+      "id": "early",
+      "codePoints": 2000,
+      "inputBytes": 2000,
+      "status": "retained",
+      "outputBytes": [
+        1310,
+        1310
+      ],
+      "ends": [
+        "....................................\n[truncated]",
+        "....................................\n[truncated]"
+      ]
+    },
+    {
+      "id": "middle",
+      "codePoints": 2000,
+      "inputBytes": 2000,
+      "status": "retained",
+      "outputBytes": [
+        1310,
+        1310
+      ],
+      "ends": [
+        "....................................\n[truncated]",
+        "....................................\n[truncated]"
+      ]
+    },
+    {
+      "id": "late",
+      "codePoints": 2000,
+      "inputBytes": 2000,
+      "status": "collision",
+      "outputBytes": [
+        1310,
+        1310
+      ],
+      "ends": [
+        "....................................\n[truncated]",
+        "....................................\n[truncated]"
+      ]
+    }
+  ],
+  "positions": [
+    {
+      "prefix": 0,
+      "status": "retained"
+    },
+    {
+      "prefix": 40,
+      "status": "retained"
+    },
+    {
+      "prefix": 79,
+      "status": "retained"
+    },
+    {
+      "prefix": 119,
+      "status": "retained"
+    },
+    {
+      "prefix": 159,
+      "status": "retained"
+    },
+    {
+      "prefix": 198,
+      "status": "retained"
+    },
+    {
+      "prefix": 238,
+      "status": "retained"
+    },
+    {
+      "prefix": 277,
+      "status": "retained"
+    },
+    {
+      "prefix": 317,
+      "status": "retained"
+    },
+    {
+      "prefix": 357,
+      "status": "retained"
+    },
+    {
+      "prefix": 396,
+      "status": "retained"
+    },
+    {
+      "prefix": 436,
+      "status": "retained"
+    },
+    {
+      "prefix": 476,
+      "status": "retained"
+    },
+    {
+      "prefix": 515,
+      "status": "retained"
+    },
+    {
+      "prefix": 555,
+      "status": "retained"
+    },
+    {
+      "prefix": 595,
+      "status": "retained"
+    },
+    {
+      "prefix": 634,
+      "status": "retained"
+    },
+    {
+      "prefix": 674,
+      "status": "retained"
+    },
+    {
+      "prefix": 714,
+      "status": "retained"
+    },
+    {
+      "prefix": 753,
+      "status": "retained"
+    },
+    {
+      "prefix": 793,
+      "status": "retained"
+    },
+    {
+      "prefix": 832,
+      "status": "retained"
+    },
+    {
+      "prefix": 872,
+      "status": "retained"
+    },
+    {
+      "prefix": 912,
+      "status": "retained"
+    },
+    {
+      "prefix": 951,
+      "status": "retained"
+    },
+    {
+      "prefix": 991,
+      "status": "retained"
+    },
+    {
+      "prefix": 1031,
+      "status": "retained"
+    },
+    {
+      "prefix": 1070,
+      "status": "retained"
+    },
+    {
+      "prefix": 1110,
+      "status": "retained"
+    },
+    {
+      "prefix": 1150,
+      "status": "retained"
+    },
+    {
+      "prefix": 1189,
+      "status": "retained"
+    },
+    {
+      "prefix": 1229,
+      "status": "retained"
+    },
+    {
+      "prefix": 1268,
+      "status": "collision"
+    },
+    {
+      "prefix": 1308,
+      "status": "collision"
+    },
+    {
+      "prefix": 1348,
+      "status": "collision"
+    },
+    {
+      "prefix": 1387,
+      "status": "collision"
+    },
+    {
+      "prefix": 1427,
+      "status": "collision"
+    },
+    {
+      "prefix": 1467,
+      "status": "collision"
+    },
+    {
+      "prefix": 1506,
+      "status": "collision"
+    },
+    {
+      "prefix": 1546,
+      "status": "collision"
+    },
+    {
+      "prefix": 1586,
+      "status": "collision"
+    },
+    {
+      "prefix": 1625,
+      "status": "collision"
+    },
+    {
+      "prefix": 1665,
+      "status": "collision"
+    },
+    {
+      "prefix": 1705,
+      "status": "collision"
+    },
+    {
+      "prefix": 1744,
+      "status": "collision"
+    },
+    {
+      "prefix": 1784,
+      "status": "collision"
+    },
+    {
+      "prefix": 1823,
+      "status": "collision"
+    },
+    {
+      "prefix": 1863,
+      "status": "collision"
+    },
+    {
+      "prefix": 1903,
+      "status": "collision"
+    },
+    {
+      "prefix": 1942,
+      "status": "collision"
+    },
+    {
+      "prefix": 1982,
+      "status": "collision"
+    }
+  ],
+  "counterexample": {
+    "padding": 1233,
+    "input": [
+      ".................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................expected 42, got 0",
+      ".................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................expected 42, got 7"
+    ],
+    "output": [
+      "[Assistant tool call]: check({})\n[Tool result]: .................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................expected 42, got \n[truncated]",
+      "[Assistant tool call]: check({})\n[Tool result]: .................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................expected 42, got \n[truncated]"
+    ]
+  },
+  "comparison": {
+    "id": "illustrative-split",
+    "surface": "first and last 625 code points, excluding marker",
+    "boundary": {
+      "probes": 1301,
+      "counts": {
+        "retained": 1301,
+        "collision": 0,
+        "altered": 0
+      },
+      "firstCollision": null,
+      "spans": [
+        {
+          "from": 0,
+          "to": 1300,
+          "status": "retained"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "short",
+        "codePoints": 18,
+        "inputBytes": 18,
+        "status": "retained",
+        "outputBytes": [
+          18,
+          18
+        ],
+        "ends": [
+          "expected 42, got 0",
+          "expected 42, got 7"
+        ]
+      },
+      {
+        "id": "edge",
+        "codePoints": 1250,
+        "inputBytes": 1250,
+        "status": "retained",
+        "outputBytes": [
+          1250,
+          1250
+        ],
+        "ends": [
+          "..............................expected 42, got 0",
+          "..............................expected 42, got 7"
+        ]
+      },
+      {
+        "id": "one-more",
+        "codePoints": 1251,
+        "inputBytes": 1251,
+        "status": "retained",
+        "outputBytes": [
+          1263,
+          1263
+        ],
+        "ends": [
+          "..............................expected 42, got 0",
+          "..............................expected 42, got 7"
+        ]
+      },
+      {
+        "id": "emoji",
+        "codePoints": 1250,
+        "inputBytes": 4946,
+        "status": "retained",
+        "outputBytes": [
+          4946,
+          4946
+        ],
+        "ends": [
+          "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂expected 42, got 0",
+          "🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂expected 42, got 7"
+        ]
+      },
+      {
+        "id": "pointer",
+        "codePoints": 1318,
+        "inputBytes": 1318,
+        "status": "retained",
+        "outputBytes": [
+          1263,
+          1263
+        ],
+        "ends": [
+          "....................full output saved to trace-A",
+          "....................full output saved to trace-B"
+        ]
+      },
+      {
+        "id": "early",
+        "codePoints": 2000,
+        "inputBytes": 2000,
+        "status": "retained",
+        "outputBytes": [
+          1263,
+          1263
+        ],
+        "ends": [
+          "................................................",
+          "................................................"
+        ]
+      },
+      {
+        "id": "middle",
+        "codePoints": 2000,
+        "inputBytes": 2000,
+        "status": "collision",
+        "outputBytes": [
+          1263,
+          1263
+        ],
+        "ends": [
+          "................................................",
+          "................................................"
+        ]
+      },
+      {
+        "id": "late",
+        "codePoints": 2000,
+        "inputBytes": 2000,
+        "status": "retained",
+        "outputBytes": [
+          1263,
+          1263
+        ],
+        "ends": [
+          "..............................expected 42, got 0",
+          "..............................expected 42, got 7"
+        ]
+      }
+    ],
+    "positions": [
+      {
+        "prefix": 0,
+        "status": "retained"
+      },
+      {
+        "prefix": 40,
+        "status": "retained"
+      },
+      {
+        "prefix": 79,
+        "status": "retained"
+      },
+      {
+        "prefix": 119,
+        "status": "retained"
+      },
+      {
+        "prefix": 159,
+        "status": "retained"
+      },
+      {
+        "prefix": 198,
+        "status": "retained"
+      },
+      {
+        "prefix": 238,
+        "status": "retained"
+      },
+      {
+        "prefix": 277,
+        "status": "retained"
+      },
+      {
+        "prefix": 317,
+        "status": "retained"
+      },
+      {
+        "prefix": 357,
+        "status": "retained"
+      },
+      {
+        "prefix": 396,
+        "status": "retained"
+      },
+      {
+        "prefix": 436,
+        "status": "retained"
+      },
+      {
+        "prefix": 476,
+        "status": "retained"
+      },
+      {
+        "prefix": 515,
+        "status": "retained"
+      },
+      {
+        "prefix": 555,
+        "status": "retained"
+      },
+      {
+        "prefix": 595,
+        "status": "retained"
+      },
+      {
+        "prefix": 634,
+        "status": "collision"
+      },
+      {
+        "prefix": 674,
+        "status": "collision"
+      },
+      {
+        "prefix": 714,
+        "status": "collision"
+      },
+      {
+        "prefix": 753,
+        "status": "collision"
+      },
+      {
+        "prefix": 793,
+        "status": "collision"
+      },
+      {
+        "prefix": 832,
+        "status": "collision"
+      },
+      {
+        "prefix": 872,
+        "status": "collision"
+      },
+      {
+        "prefix": 912,
+        "status": "collision"
+      },
+      {
+        "prefix": 951,
+        "status": "collision"
+      },
+      {
+        "prefix": 991,
+        "status": "collision"
+      },
+      {
+        "prefix": 1031,
+        "status": "collision"
+      },
+      {
+        "prefix": 1070,
+        "status": "collision"
+      },
+      {
+        "prefix": 1110,
+        "status": "collision"
+      },
+      {
+        "prefix": 1150,
+        "status": "collision"
+      },
+      {
+        "prefix": 1189,
+        "status": "collision"
+      },
+      {
+        "prefix": 1229,
+        "status": "collision"
+      },
+      {
+        "prefix": 1268,
+        "status": "collision"
+      },
+      {
+        "prefix": 1308,
+        "status": "collision"
+      },
+      {
+        "prefix": 1348,
+        "status": "collision"
+      },
+      {
+        "prefix": 1387,
+        "status": "retained"
+      },
+      {
+        "prefix": 1427,
+        "status": "retained"
+      },
+      {
+        "prefix": 1467,
+        "status": "retained"
+      },
+      {
+        "prefix": 1506,
+        "status": "retained"
+      },
+      {
+        "prefix": 1546,
+        "status": "retained"
+      },
+      {
+        "prefix": 1586,
+        "status": "retained"
+      },
+      {
+        "prefix": 1625,
+        "status": "retained"
+      },
+      {
+        "prefix": 1665,
+        "status": "retained"
+      },
+      {
+        "prefix": 1705,
+        "status": "retained"
+      },
+      {
+        "prefix": 1744,
+        "status": "retained"
+      },
+      {
+        "prefix": 1784,
+        "status": "retained"
+      },
+      {
+        "prefix": 1823,
+        "status": "retained"
+      },
+      {
+        "prefix": 1863,
+        "status": "retained"
+      },
+      {
+        "prefix": 1903,
+        "status": "retained"
+      },
+      {
+        "prefix": 1942,
+        "status": "retained"
+      },
+      {
+        "prefix": 1982,
+        "status": "retained"
+      }
+    ]
+  }
+}

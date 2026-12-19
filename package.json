@@ -1,0 +1,43 @@
+{
+  "name": "one-byte-apart",
+  "version": "0.1.0",
+  "description": "Find the byte that makes two different tool results look identical to a coding agent.",
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Balanov/one-byte-apart.git" },
+  "homepage": "https://balanov.github.io/one-byte-apart/",
+  "author": "Anton Balanov (https://github.com/Balanov)",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "one-byte-apart": "./oba.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "survey": "node oba.mjs scan --json",
+    "reproduce:shim": "node scripts/reproduce-shim.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "files": [
+    "oba.mjs",
+    "lib",
+    "vendor",
+    "results",
+    "scripts",
+    "examples",
+    "site",
+    "standalone",
+    "test",
+    "CITATION.cff",
+    "index.html"
+  ],
+  "keywords": [
+    "coding-agents",
+    "context",
+    "regression-testing",
+    "opencode",
+    "benchmark"
+  ]
+}

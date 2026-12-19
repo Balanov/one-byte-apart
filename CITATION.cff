@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software and specify the renderer revision, the observation surface and the input family."
+title: "One Byte Apart: Paired probes for context loss in coding agents"
+type: software
+repository-code: "https://github.com/Balanov/one-byte-apart"
+version: 0.1.0
+authors:
+  - family-names: Balanov
+    given-names: Anton
+    website: "https://github.com/Balanov/"
+license: MIT
+abstract: >-
+  A deterministic paired-input test for distinguishing losses in a tool-result
+  renderer from losses in an agent's outbound request or persisted transcript.
+  Includes a position sweep, a prefix sweep and a before-and-after CLI experiment.
+keywords:
+  - coding agents
+  - context management
+  - regression testing
+  - reproducibility
